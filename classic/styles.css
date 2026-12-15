@@ -344,7 +344,7 @@ nav a:hover:not(.active) {
         width: 24px;
         height: 24px;
         margin-right: 8px;
-        background-image: url("images/icon-cv.svg");
+        background-image: url("../images/icon-cv.svg");
         background-size: contain;
         background-repeat: no-repeat;
         background-position: center;

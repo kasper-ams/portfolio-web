@@ -610,7 +610,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const link = document.createElement('a');
                 
                 // Set the file path - update this to the actual path where your PDF is stored
-                link.href = 'assets/resume-KJ.pdf';
+                link.href = '../assets/resume-KJ.pdf';
                 
                 // Set the download attribute with the filename
                 link.download = 'resume-KJ.pdf';

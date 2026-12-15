@@ -3,51 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <title>Empowering Creative Entrepreneurs — Kasper Jelaiskis</title>
+    <meta name="description" content="Kasper Jelaiskis — product designer. Design-driven change.">
     <script>
       (function () {
         var t;
-        try { t = localStorage.getItem('theme'); } catch (e) {}
+        try { localStorage.removeItem('theme'); t = sessionStorage.getItem('theme'); } catch (e) {}
         if (t !== 'light' && t !== 'dark') {
           t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.setAttribute('data-theme', t);
       })();
     </script>
-    <link rel="stylesheet" href="styles.css">
-    <title>Empowering Creative Entrepreneurs</title>
-
-    <link rel="icon" type="image/png" href="assets/favicon/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon/favicon.svg" />
-    <link rel="shortcut icon" href="assets/favicon/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png" />
-    <link rel="manifest" href="assets/favicon/site.webmanifest" />
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:ital,wght@0,400..600;1,400..600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="images/favicon.png">
 </head>
-<body>
-    <header>
-        <div class="nav-container">
-          <nav>
-            <a href="./index.html" onclick="window.location.href='./index.html'; return false;">← Back</a>
-          </nav>
+<body class="case-page">
+    <header class="nav mono">
+        <nav class="nav-grid" aria-label="Primary">
+            <a class="nav-cell" href="index.html#top" data-hover-scramble><span class="dot"></span><span data-scramble-target>Home</span></a>
+            <a class="nav-cell is-active" href="index.html#work" data-hover-scramble><span class="dot"></span><span data-scramble-target>Work</span></a>
+            <a class="nav-cell" href="index.html#contact" data-hover-scramble><span class="dot"></span><span data-scramble-target>Contact</span></a>
+            <button class="nav-cell nav-theme theme-switch" type="button" role="switch" aria-checked="false" data-theme-toggle data-hover-scramble><span class="dot"></span><span data-scramble-target>Light</span><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span></span></button>
+        </nav>
+        <div class="nav-mobile">
+            <a class="logo" href="index.html">K—J</a>
+            <button type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">[menu]</button>
         </div>
-        <button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode">
-          <span class="theme-toggle-knob" aria-hidden="true">
-            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </span>
-        </button>
-      </header>
-    
-    <section id="project-hero">
+    </header>
+
+    <div class="menu" id="menu">
+        <nav aria-label="Mobile">
+            <a class="menu-link serif-caps line-bottom in-view" href="index.html#top">Home <span class="mono">( 01 )</span></a>
+            <a class="menu-link serif-caps line-bottom in-view" href="index.html#work">Work <span class="mono">( 02 )</span></a>
+            <a class="menu-link serif-caps line-bottom in-view" href="index.html#contact">Contact <span class="mono">( 03 )</span></a>
+        </nav>
+        <div class="menu-foot mono">
+            <span>Riga, Latvia</span>
+            <button class="theme-switch" type="button" role="switch" aria-checked="false" data-theme-toggle><span>Light</span><span class="ts-track" aria-hidden="true"><span class="ts-knob"></span></span></button>
+        </div>
+    </div>
+    <main>
+<section id="project-hero">
         <div class="work-container">
             <div class="project-grid">
                <div class="project-image-container">
                 <img src="images/pfy_cover1.png" alt="Printify" class="project-hero-image">
             </div>
             <div>
+                <div class="case-meta mono"><span data-scramble>( Case study W — 4 )</span><span data-scramble>Printify</span><span data-scramble>E-commerce / Platform</span></div>
                 <h1>Empowering Creative Entrepreneurs</h1>
                 <div class="summary-card">
                 <h3>Printify allows anyone to create and sell custom products online by easily adding their designs to various blank products. My role was to take a look at the designer interface and take it beyond the initial MVP to align with users needs and wants. As a result, we ran multiple stages of discovery and solution validation and were able to increase both user satisfaction and business metrics.</h3>
@@ -148,20 +156,51 @@
             <img src="images/fb.png" class="project-hero-image-small">
         </div>
     </div>
-    
-    <footer>
-        <div class="container">
-          <div class="footer-links-container">
-            <div class="footer-text">Thanks for stopping by!</div>
-            <div class="social-links">
-              <a href="mailto:ksprs@icloud.com">Email me</a>
-              <a href="https://www.linkedin.com/in/kasper-jelaiskis-8974b57b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://dribbble.com/kasperj" target="_blank" rel="noopener noreferrer">Dribbble</a>
-              <a href="https://read.cv/kasperj" target="_blank" rel="noopener noreferrer">Read.cv</a>
-            </div>
-          </div>
+
+    <section class="case-next wrap" aria-label="Next case study">
+        <div class="sec-head"><span class="h-sec">Next case</span><span class="mono" data-scramble>( W — 5 )</span></div>
+        <div class="rule"></div>
+        <div class="work-list">
+            <a class="work-row line-bottom mono" href="grandvision.html" data-image="work-grandvision.jpg">
+                <span class="w-num" data-scramble-target>W — 5</span>
+                <img class="w-thumb" src="work-grandvision.jpg" alt="" loading="lazy">
+                <span class="w-title serif"><span>Scaling ecommerce</span></span>
+                <span class="w-company" data-scramble-target>GrandVision</span>
+                <span class="w-k1" data-scramble-target>Industry</span>
+                <span class="w-v1"><span data-scramble-target>Optical retail</span><span data-scramble-target>E-commerce</span></span>
+                <span class="w-k2" data-scramble-target>Focus</span>
+                <span class="w-v2"><span data-scramble-target>UX design</span><span data-scramble-target>Product design</span></span>
+                <span class="w-arrow">→</span>
+            </a>
         </div>
-      </footer>
-    <script src="scripts.js"></script>
+    </section>
+    </main>
+
+    <footer class="footer">
+        <section class="section wrap" id="contact" aria-labelledby="contact-h">
+            <div class="sec-head">
+                <h2 class="h-sec" id="contact-h">Contact</h2>
+                <span class="mono" data-scramble>( 04 )</span>
+            </div>
+            <div class="rule"></div>
+            <div class="grid">
+                <div class="list">
+                    <a class="row row-cta line-bottom" href="mailto:ksprs@icloud.com"><span class="row-title">Email me</span></a>
+                    <a class="row row-cta line-bottom" href="assets/resume-KJ.pdf" download><span class="row-title">Download resume</span></a>
+                    <a class="row row-cta line-bottom" href="https://www.linkedin.com/in/kasper-jelaiskis-8974b57b/" target="_blank" rel="noopener noreferrer"><span class="row-title">LinkedIn</span></a>
+                    <a class="row row-cta line-bottom" href="https://dribbble.com/kasperj" target="_blank" rel="noopener noreferrer"><span class="row-title">Dribbble</span></a>
+                </div>
+            </div>
+        </section>
+        <div class="wrap foot-end">
+            <div class="rule"></div>
+        </div>
+        <div class="marquee" data-marquee aria-label="Kasper Jelaiskis">
+            <div class="marquee-list"><span class="m-serif serif">Product Designer</span><span class="m-sans">KASPER JELAISKIS</span><span class="m-serif serif">Product Designer</span><span class="m-sans">KASPER JELAISKIS</span></div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
