@@ -245,12 +245,6 @@ ul { list-style: none; }
 .hero-words .col:nth-child(2) { grid-column: 4 / 6; }
 
 .intro { margin-top: clamp(64px, 9vw, 140px); align-items: start; row-gap: 32px; }
-.intro .avatar {
-  grid-column: 1 / 2;
-  width: 100%; max-width: 160px; aspect-ratio: 1;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.08);
-}
 .intro .intro-label { grid-column: 2 / 3; }
 .intro .intro-text {
   grid-column: 3 / 7;
@@ -652,7 +646,6 @@ ul { list-style: none; }
   .values { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .list-label { display: none; }
   .list { grid-column: 1 / 7; }
-  .intro .avatar { grid-column: 1 / 2; }
   .intro .intro-label { grid-column: 2 / 4; }
   .intro .intro-text, .intro .intro-facts { grid-column: 1 / 7; }
   .work-row .w-num, .work-row .w-company { grid-column: 1 / 4; }
