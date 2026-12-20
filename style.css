@@ -623,13 +623,18 @@ ul { list-style: none; }
 .case-page .horizontal-scroll-container {
   grid-column: 1 / 7 !important;
   display: flex; gap: var(--gap); overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 20px 0 16px;
   margin: 12px 0 28px;
   scrollbar-width: thin; scrollbar-color: var(--fg) transparent;
 }
+@media (hover: hover) and (pointer: fine) {
+  .case-page .horizontal-scroll-container { cursor: grab; }
+  .case-page .horizontal-scroll-container.is-dragging { cursor: grabbing; user-select: none; }
+}
 .case-page .horizontal-scroll-item,
-.case-page .horizontal-scroll-item-small { flex: none; scroll-snap-align: start; border-radius: 0; height: auto; object-fit: cover; }
+.case-page .horizontal-scroll-item-small { flex: none; border-radius: 0; height: auto; object-fit: cover; -webkit-user-drag: none; user-select: none; }
 .case-page .horizontal-scroll-item { width: 70%; }
 .case-page .horizontal-scroll-item-small { width: 34%; }
 .case-page .video-container { margin: 28px 0 36px; border: 1px solid var(--line); }

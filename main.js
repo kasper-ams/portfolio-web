@@ -269,7 +269,9 @@
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
       x = e.clientX; y = e.clientY;
-      wrap.classList.add('is-on');
+      // the grab cursor takes over on draggable image strips
+      var overStrip = e.target.closest && e.target.closest('.horizontal-scroll-container');
+      wrap.classList.toggle('is-on', !overStrip && !document.querySelector('.horizontal-scroll-container.is-dragging'));
       if (!queued) { queued = true; requestAnimationFrame(place); }
     }, { passive: true });
     document.documentElement.addEventListener('mouseleave', function () { wrap.classList.remove('is-on'); release(); });
@@ -288,6 +290,65 @@
     });
     document.addEventListener('mouseup', release);
     window.addEventListener('blur', release);
+  }
+
+  /* ---------------- Horizontal image strips (case pages) ----------------
+     Sideways wheel/trackpad gestures stay native (kept away from Lenis);
+     with a mouse the strip can be grabbed and flung, with momentum. */
+  function initHScroll() {
+    var strips = document.querySelectorAll('.horizontal-scroll-container');
+    Array.prototype.forEach.call(strips, function (el) {
+      el.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) e.stopPropagation();
+      }, { passive: true });
+
+      Array.prototype.forEach.call(el.querySelectorAll('img'), function (img) {
+        img.setAttribute('draggable', 'false');
+      });
+
+      var down = false, moved = false, startX = 0, startScroll = 0;
+      var lastX = 0, lastT = 0, vel = 0, raf = null;
+
+      function stopGlide() { if (raf) cancelAnimationFrame(raf); raf = null; }
+      function glide() {
+        var last = performance.now();
+        (function step(now) {
+          var dt = Math.min(now - last, 32); last = now;
+          el.scrollLeft -= vel * dt;
+          vel *= Math.pow(0.94, dt / 16);
+          var max = el.scrollWidth - el.clientWidth;
+          if (Math.abs(vel) > 0.02 && el.scrollLeft > 0 && el.scrollLeft < max) raf = requestAnimationFrame(step);
+          else raf = null;
+        })(last);
+      }
+
+      el.addEventListener('pointerdown', function (e) {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        stopGlide();
+        down = true; moved = false;
+        startX = lastX = e.clientX; lastT = performance.now();
+        startScroll = el.scrollLeft; vel = 0;
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!down) return;
+        var dx = e.clientX - startX;
+        if (!moved && Math.abs(dx) > 3) { moved = true; el.classList.add('is-dragging'); }
+        if (!moved) return;
+        el.scrollLeft = startScroll - dx;
+        var now = performance.now(), dt = now - lastT;
+        if (dt > 0) vel = 0.8 * ((e.clientX - lastX) / dt) + 0.2 * vel;
+        lastX = e.clientX; lastT = now;
+      });
+      function end() {
+        if (!down) return;
+        down = false;
+        el.classList.remove('is-dragging');
+        if (moved && !reduceMotion && performance.now() - lastT < 80) glide();
+      }
+      window.addEventListener('pointerup', end);
+      window.addEventListener('blur', end);
+      el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    });
   }
 
   /* ---------------- Theme toggle ---------------- */
@@ -449,6 +510,7 @@
     initWorkCursor();
     initMarquee();
     initCrosshair();
+    initHScroll();
     initTheme();
     initMenu();
     initActiveNav();
