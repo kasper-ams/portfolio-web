@@ -408,6 +408,7 @@
           '<h2 class="serif" id="pw-title">Enter the password to continue.</h2>' +
           '<form><input type="password" placeholder="Password" autocomplete="current-password" aria-label="Password">' +
           '<button type="submit">Submit →</button></form>' +
+          '<p class="hint mono">Hint: the last 4 digits of my phone number.</p>' +
           '<p class="error mono" aria-live="polite"></p>' +
         '</div>' +
       '</div>');

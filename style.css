@@ -482,6 +482,7 @@ ul { list-style: none; }
 }
 .modal input::placeholder { color: var(--muted); }
 .modal button[type="submit"] { font-family: var(--sans); font-weight: 600; font-size: 15px; padding: 10px 0; }
+.modal .hint { margin-top: 16px; color: var(--muted); }
 .modal .error { min-height: 1.4em; margin-top: 12px; }
 
 /* ==========================================================================
