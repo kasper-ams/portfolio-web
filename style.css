@@ -615,6 +615,7 @@ ul { list-style: none; }
   border-radius: 0; margin: 0; width: 100%; height: auto;
 }
 .case-page .project-hero-image-small { width: 60%; }
+.case-page .project-image-container > img + img { margin-top: var(--gap); }
 .case-page .project-hero-image.img-column { width: auto; max-width: min(100%, 680px); }
 .case-page .project-hero-image.img-small { width: auto; max-width: min(100%, 380px); }
 .case-page .project-hero-image.img-phone { width: auto; max-width: min(70%, 320px); }

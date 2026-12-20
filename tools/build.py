@@ -32,7 +32,6 @@ def head(title, desc="Kasper Jelaiskis — product designer. Design-driven chang
     {FONTS}
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.20/dist/lenis.css">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" href="../images/favicon.png">
 </head>"""
 
 def nav(page):
